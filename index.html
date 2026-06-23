@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium SMM Panel Dashboard</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --success: #10b981;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            width: 100%;
+            max-width: 450px;
+        }
+        h2, h3 {
+            text-align: center;
+            color: #fff;
+            margin-top: 0;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #94a3b8;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            background: #0f172a;
+            color: white;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            border: none;
+            color: white;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #4338ca;
+        }
+        .switch-text {
+            text-align: center;
+            font-size: 13px;
+            margin-top: 15px;
+            color: #94a3b8;
+        }
+        .switch-text span {
+            color: var(--primary);
+            cursor: pointer;
+        }
+        /* Dashboard & Modal Layouts */
+        .hidden { display: none !important; }
+        .modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 350px;
+            width: 90%;
+            border: 2px solid var(--primary);
+        }
+        .qr-placeholder {
+            background: white;
+            padding: 15px;
+            margin: 15px auto;
+            width: 180px;
+            height: 180px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 8px;
+        }
+        .qr-placeholder img {
+            width: 100%;
+            height: 100%;
+        }
+        .service-badge {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Auth Section (Login / Registration) -->
+    <div id="authCard" class="container">
+        <!-- Login Form -->
+        <div id="loginForm">
+            <h2>SMM Panel Login</h2>
+            <div class="form-group">
+                <label>Username / Email</label>
+                <input type="text" id="loginUser" placeholder="Enter username">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginPass" placeholder="Enter password">
+            </div>
+            <button onclick="handleLogin()">Login</button>
+            <p class="switch-text">New user? <span onclick="toggleAuth(false)">Register here</span></p>
+        </div>
+
+        <!-- Registration Form -->
+        <div id="registerForm" class="hidden">
+            <h2>Create Account</h2>
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" placeholder="John Doe">
+            </div>
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" placeholder="name@example.com">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" placeholder="Create robust password">
+            </div>
+            <button onclick="handleRegistration()">Register & Open Dashboard</button>
+            <p class="switch-text">Already have an account? <span onclick="toggleAuth(true)">Login here</span></p>
+        </div>
+    </div>
+
+    <!-- 2. Main Dashboard Section -->
+    <div id="dashboardCard" class="container hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+            <h3 style="margin:0;">Dashboard</h3>
+            <span style="font-size:14px; color:var(--success);">Wallet: ₹0.00</span>
+        </div>
+        
+        <div class="service-badge">⚡ Special Promotion Active</div>
+        
+        <div class="form-group">
+            <label>Select Service</label>
+            <select id="serviceSelect">
+                <option value="1">Instagram Followers [Real & Fast] — ₹1 per 1K</option>
+                <option value="2">Instagram Likes [Instant High Quality] — ₹0.50 per 1K</option>
+                <option value="3">Instagram Video Views [Viral Boost] — ₹0.20 per 1K</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Instagram Profile URL / Username</label>
+            <input type="text" id="instaId" placeholder="e.g., https://instagram.com/username">
+        </div>
+
+        <div class="form-group">
+            <label>Quantity</label>
+            <input type="number" id="quantity" value="1000" min="100">
+        </div>
+
+        <button onclick="placeOrder()" style="background: var(--success);">Submit Order</button>
+    </div>
+
+    <!-- 3. Mandatory ₹99 Wallet Recharge Modal -->
+    <div id="paymentModal" class="modal hidden">
+        <div class="modal-content">
+            <h3 style="color: #fff; margin-bottom: 10px;">Account Activation</h3>
+            <p style="font-size: 14px; color: #cbd5e1; margin: 0 0 15px 0;">To unlock standard rates and display balance, please add **₹99** to your wallet.</p>
+            
+            <div class="qr-placeholder">
+                <!-- Utilizing open-source QR API to render dynamically structured UPI strings -->
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=upi://pay?pa=7027080269@ptyes%26am=99%26cu=INR" alt="UPI Deposit QR Code">
+            </div>
+            
+            <p style="font-size: 12px; color: #94a3b8; font-family: monospace; word-break: break-all;">
+                UPI ID: 7027080269@ptyes
+            </p>
+            
+            <button onclick="closePaymentModal()" style="background: #334155; padding: 8px; font-size: 14px;">Skip / Pay Later</button>
+        </div>
+    </div>
+
+    <script>
+        // Authentication switching logic
+        function toggleAuth(showLogin) {
+            if(showLogin) {
+                document.getElementById('loginForm').classList.remove('hidden');
+                document.getElementById('registerForm').classList.add('hidden');
+            } else {
+                document.getElementById('loginForm').classList.add('hidden');
+                document.getElementById('registerForm').classList.remove('hidden');
+            }
+        }
+
+        // Trigger transition to panel screens
+        function handleLogin() {
+            enterDashboard();
+        }
+
+        function handleRegistration() {
+            enterDashboard();
+        }
+
+        function enterDashboard() {
+            document.getElementById('authCard').classList.add('hidden');
+            document.getElementById('dashboardCard').classList.remove('hidden');
+            // Trigger payment prompt window instantly upon dashboard access
+            document.getElementById('paymentModal').classList.remove('hidden');
+        }
+
+        function closePaymentModal() {
+            document.getElementById('paymentModal').classList.add('hidden');
+        }
+
+        // Handle simulated order processing mechanics
+        function placeOrder() {
+            const targetHandle = document.getElementById('instaId').value.trim();
+            const chosenQty = document.getElementById('quantity').value;
+
+            if(!targetHandle) {
+                alert('Please fill out your Instagram ID or Profile URL first.');
+                return;
+            }
+
+            alert(`✅ Order Successful!\n\nTarget: ${targetHandle}\nQuantity: ${chosenQty}\nStatus: System provisioning started successfully.`);
+        }
+    </script>
+</body>
+</html>
